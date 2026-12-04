@@ -88,10 +88,10 @@ A multi-layered defensive security lab simulating and detecting malware-like act
 ---
 
 ### 4. 📊 [Enterprise Active Directory Detection Lab with Splunk & Sysmon](https://github.com/kh4nhc4nh/ad-splunk)
-A corporate Active Directory defense environment designed for collecting, forwarding, and investigating identity-based attacks.
-- **What it does:** Deploys a dedicated Windows Server Domain Controller (`mydfir.local`), domain-joined Windows 10 endpoint, Splunk Enterprise server, and an isolated Kali Linux attacker machine on a dedicated `192.168.10.0/24` subnet.
-- **Key Feature:** Forwards Windows Security logs and Sysmon telemetry via Splunk Universal Forwarder to hunt Kerberos ticket abuse, brute-force logon attempts (Event ID 4625), unauthorized user creation (Event ID 4720), and LOLBIN execution via tailored SPL queries.
-- **Tech Stack:** `Splunk Enterprise` • `Active Directory (AD DS)` • `Sysmon` • `Windows Event Forwarding` • `SPL`
+A corporate Active Directory security monitoring and threat-hunting lab built for end-to-end endpoint telemetry ingestion, adversary emulation, and SOC detection engineering.
+- **What it does:** Deploys a Windows Server Domain Controller (`khanh.local`), a domain-joined Windows 10 endpoint, and an Ubuntu-based Splunk Enterprise server (`windows_victim` index) on an isolated `192.168.140.0/24` subnet, using **Atomic Red Team** for controlled attack simulations.
+- **Key Feature:** Streams XML-formatted `Microsoft-Windows-Sysmon/Operational` telemetry via Splunk Universal Forwarder (`inputs.conf`) to detect a 4-stage MITRE ATT&CK intrusion chain—Active Directory Discovery (`T1069.002`, `T1482`), LSASS Memory Dumping (`T1003.001`), Registry/Scheduled Task Persistence (`T1547.001`, `T1053.005`), and SMB Lateral Movement (`T1021.002`)—using tailored SPL hunting queries.
+- **Tech Stack:** `Splunk Enterprise` • `Splunk Universal Forwarder` • `Active Directory (AD DS)` • `Sysmon` • `Atomic Red Team` • `SPL`
 - ➡️ [**Explore Repository**](https://github.com/kh4nhc4nh/ad-splunk)
 
 ---
